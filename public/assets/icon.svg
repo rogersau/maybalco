@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#174945"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#1a1b18" stroke-width="2.5"/>
+  <circle cx="32" cy="30" r="17" fill="#e8b038"/>
+  <path d="M2 48 Q20 41 36 46 T62 44 L62 52 Q62 62 52 62 L12 62 Q2 62 2 52 Z" fill="#c44c2b"/>
+  <!-- Xanthorrhoea spear & silhouette -->
+  <path d="M30.7 9 L33.3 9 L33.6 34 L30.4 34 Z" fill="#1a1b18"/>
+  <ellipse cx="32" cy="16" rx="2.4" ry="7.5" fill="#1a1b18"/>
+  <g stroke="#1a1b18" stroke-width="2.4" stroke-linecap="round">
+    <path d="M32 35 Q22 25 11 29"/>
+    <path d="M32 35 Q20 31 10 38"/>
+    <path d="M32 35 Q22 37 15 46"/>
+    <path d="M32 35 Q25 22 18 20"/>
+    <path d="M32 35 Q42 25 53 29"/>
+    <path d="M32 35 Q44 31 54 38"/>
+    <path d="M32 35 Q42 37 49 46"/>
+    <path d="M32 35 Q39 22 46 20"/>
+  </g>
+  <path d="M28 36 L26 60 L38 60 L36 36 Z" fill="#1a1b18"/>
+</svg>
