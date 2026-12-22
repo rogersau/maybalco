@@ -1,0 +1,11 @@
+{
+  "name": "maybalco",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    { "pattern": "maybalco.com", "custom_domain": true },
+    { "pattern": "www.maybalco.com", "custom_domain": true }
+  ]
+}

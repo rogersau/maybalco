@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maybal Co. — Field Index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f5f0;
+      --ink: #111111;
+      --muted: #585852;
+      --line: #111111;
+      --line-soft: #cfcfc8;
+      --signal: #176940;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 28px 24px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .frame {
+      max-width: 960px;
+      margin: 0 auto;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+    }
+
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 20px;
+      border-bottom: 1.5px solid var(--line);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--signal);
+      font-weight: 500;
+    }
+
+    .status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--signal);
+    }
+
+    .hero-band {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      border-bottom: 1.5px solid var(--line);
+    }
+
+    .hero-left {
+      padding: 36px 24px 32px;
+      border-right: 1.5px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    h1 {
+      font-size: clamp(44px, 7vw, 76px);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 0.92;
+      margin-bottom: 18px;
+    }
+
+    .tagline {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 490px;
+      line-height: 1.55;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: var(--bg);
+    }
+
+    .hero-right img {
+      width: 176px;
+      height: 176px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-right span {
+      margin-top: 6px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .table-head {
+      display: grid;
+      grid-template-columns: 60px 190px 1fr 96px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: #ecece6;
+    }
+
+    .dir-row {
+      display: grid;
+      grid-template-columns: 60px 190px 1fr 96px;
+      align-items: center;
+      padding: 19px 20px;
+      border-bottom: 1px solid var(--line-soft);
+      text-decoration: none;
+      color: var(--ink);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .dir-row:last-of-type { border-bottom: 1.5px solid var(--line); }
+
+    .dir-row:hover { background: var(--ink); color: var(--bg); }
+    .dir-row:hover .col-desc, .dir-row:hover .col-id { color: #c8c8c0; }
+    .dir-row:hover .col-action { color: #6ee7a8; }
+
+    .col-id { font-size: 12px; color: var(--muted); }
+    .col-name { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+    .col-desc { font-size: 13.5px; color: var(--muted); padding-right: 16px; }
+    .col-action { text-align: right; font-size: 12px; font-weight: 500; color: var(--signal); }
+
+    .meta-split { display: grid; grid-template-columns: 1fr 1fr; }
+    .meta-cell { padding: 22px 22px; }
+    .meta-cell:first-child { border-right: 1.5px solid var(--line); }
+
+    .meta-cell h2 {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--signal);
+    }
+
+    .meta-cell p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+    @media (max-width: 740px) {
+      .hero-band, .meta-split { grid-template-columns: 1fr; }
+      .hero-left, .meta-cell:first-child { border-right: none; border-bottom: 1.5px solid var(--line); }
+      .table-head { display: none; }
+      .dir-row { grid-template-columns: 42px 1fr auto; row-gap: 4px; }
+      .col-desc { grid-column: 2 / 4; padding-right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <header class="bar mono">
+      <span>MAYBAL CO. // INDEX 01</span>
+      <span class="status">INDEPENDENT PRACTICE</span>
+    </header>
+
+    <section class="hero-band">
+      <div class="hero-left">
+        <h1>MAYBAL CO.</h1>
+        <p class="tagline">
+          Personal studio &amp; project directory. Independent software, gentle games, and small tools built with care.
+        </p>
+      </div>
+      <div class="hero-right">
+        <img src="./art/web/field-index-xanthorrhoea.jpg" alt="Swiss geometric architectural print of a Xanthorrhoea grass tree" />
+        <span class="mono">Fig. 01 · Xanthorrhoea</span>
+      </div>
+    </section>
+
+    <div class="table-head mono">
+      <span>No.</span>
+      <span>Title</span>
+      <span>Notes</span>
+      <span style="text-align:right">Link</span>
+    </div>
+
+    <nav aria-label="Projects and links">
+      <a class="dir-row" href="#foir">
+        <span class="col-id mono">01</span>
+        <span class="col-name">Foir</span>
+        <span class="col-desc">Independent web product built under Maybal Co.</span>
+        <span class="col-action mono">OPEN ↗</span>
+      </a>
+      <a class="dir-row" href="#gentle-games">
+        <span class="col-id mono">02</span>
+        <span class="col-name">Gentle Games</span>
+        <span class="col-desc">Calm, low-stress games designed for unhurried play.</span>
+        <span class="col-action mono">OPEN ↗</span>
+      </a>
+      <a class="dir-row" href="#hafbot">
+        <span class="col-id mono">03</span>
+        <span class="col-name">Hafbot</span>
+        <span class="col-desc">Bot and playful automation tooling.</span>
+        <span class="col-action mono">OPEN ↗</span>
+      </a>
+      <a class="dir-row" href="#linkedin">
+        <span class="col-id mono">04</span>
+        <span class="col-name">LinkedIn</span>
+        <span class="col-desc">Background, experience, and direct contact.</span>
+        <span class="col-action mono">CONNECT ↗</span>
+      </a>
+    </nav>
+
+    <section class="meta-split">
+      <div class="meta-cell">
+        <h2 class="mono">00 / Etymology</h2>
+        <p>
+          <strong>Maybal</strong> is my daughter’s middle name and the Darug word for the <em>Xanthorrhoea</em> grass tree — an enduring Australian native plant that grows slowly and thrives for centuries.
+        </p>
+      </div>
+      <div class="meta-cell">
+        <h2 class="mono">01 / About</h2>
+        <p>
+          I design and engineer small, independent software projects. Everything listed above is conceived, built, and maintained by hand under Maybal Co.
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

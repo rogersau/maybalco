@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maybal Co. — 5 Design Directions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    }
+
+    .root {
+      width: 100%;
+    }
+
+    /* Switcher Chrome using T3 theme tokens */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border, rgba(127,127,127,0.28));
+      background: var(--card, transparent);
+      color: var(--foreground, inherit);
+      border-radius: var(--radius, 10px);
+      padding: 8px 8px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary, currentColor);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      border-color: var(--primary, currentColor);
+      background: var(--secondary, rgba(127,127,127,0.14));
+      box-shadow: 0 0 0 1px var(--primary, currentColor);
+    }
+
+    .tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tab-num {
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 10px;
+      opacity: 0.65;
+    }
+
+    .swatches {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .sw {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(127,127,127,0.35);
+    }
+
+    .tab-name {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted-foreground, var(--foreground, inherit));
+      opacity: 0.9;
+    }
+
+    .meta-bar strong {
+      color: var(--foreground, inherit);
+      font-weight: 600;
+    }
+
+    .nav-arrows {
+      display: inline-flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .arrow-btn {
+      appearance: none;
+      border: 1px solid var(--border, rgba(127,127,127,0.28));
+      background: var(--card, transparent);
+      color: var(--foreground, inherit);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .arrow-btn:hover {
+      border-color: var(--primary, currentColor);
+    }
+
+    /* Viewport Frame */
+    .stage {
+      border-radius: var(--radius, 12px);
+      border: 1px solid var(--border, rgba(127,127,127,0.28));
+      overflow: hidden;
+      position: relative;
+    }
+
+    .panel {
+      display: none;
+    }
+    .panel.active {
+      display: block;
+    }
+
+    .toast {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(18, 18, 18, 0.92);
+      color: #f6f4ee;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       OPTION 1: HERBARIUM PRESS (Botanical Editorial Monograph)
+       ============================================================ */
+    .v1 {
+      background: #f3ede0;
+      color: #1e1d1a;
+      font-family: 'Inter', -apple-system, sans-serif;
+      padding: 24px 26px 28px;
+      line-height: 1.55;
+    }
+    .v1 .topbar {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #d2c7b3;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #5a564c;
+    }
+    .v1 .layout {
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 28px;
+      padding-top: 22px;
+      align-items: start;
+    }
+    .v1 .plate {
+      border: 1px solid #d2c7b3;
+      background: #eee7d8;
+      padding: 13px 13px 14px;
+      position: relative;
+    }
+    .v1 .plate::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(159,103,40,0.22);
+      pointer-events: none;
+    }
+    .v1 .plate-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #5a564c;
+      margin-bottom: 6px;
+    }
+    .v1 .plate img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .v1 .plate-cap {
+      border-top: 1px solid #d2c7b3;
+      padding-top: 10px;
+    }
+    .v1 .plate-cap .latin {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 17px;
+      color: #1e1d1a;
+      line-height: 1.15;
+    }
+    .v1 .plate-cap p {
+      margin: 5px 0 0;
+      font-size: 11px;
+      color: #5a564c;
+      line-height: 1.45;
+    }
+    .v1 .kicker {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #3b5240;
+      margin-bottom: 6px;
+    }
+    .v1 h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 46px;
+      line-height: 0.95;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .v1 h1 em { font-style: italic; color: #3b5240; }
+    .v1 .lede {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.32;
+      color: #2b2923;
+      margin: 0 0 10px;
+    }
+    .v1 .bio {
+      font-size: 12.5px;
+      color: #5a564c;
+      margin: 0 0 22px;
+    }
+    .v1 .sec-head {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #1e1d1a;
+      padding-top: 8px;
+      margin-bottom: 2px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    .v1 .sec-head span:last-child {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #5a564c;
+    }
+    .v1 .cat { list-style: none; margin: 0; padding: 0; }
+    .v1 .cat li { border-bottom: 1px solid #d2c7b3; }
+    .v1 .cat a {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      gap: 10px;
+      align-items: baseline;
+      padding: 12px 4px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.18s, padding-left 0.18s;
+    }
+    .v1 .cat a:hover { background: rgba(59,82,64,0.06); padding-left: 10px; }
+    .v1 .num { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; color: #9f6728; }
+    .v1 .title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 500; line-height: 1.1; }
+    .v1 .desc { display: block; font-size: 11.5px; color: #5a564c; margin-top: 2px; }
+    .v1 .arr { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #3b5240; }
+    .v1 .foot {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid #d2c7b3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: #5a564c;
+    }
+    .v1 .li {
+      color: #1e1d1a;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid #3b5240;
+      padding-bottom: 1px;
+    }
+
+    /* ============================================================
+       OPTION 2: BUSHFIRE & GOLD (Dark Atmospheric Minimal)
+       ============================================================ */
+    .v2 {
+      background: #0e0e0e;
+      color: #efece4;
+      font-family: 'Inter', -apple-system, sans-serif;
+      padding: 22px 26px 26px;
+      line-height: 1.5;
+    }
+    .v2 .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .v2 .brand { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; }
+    .v2 .dot { width: 7px; height: 7px; border-radius: 50%; background: #e5a93c; box-shadow: 0 0 10px rgba(229,169,60,0.8); }
+    .v2 .pill {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10.5px;
+      color: #efece4;
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(239,236,228,0.14);
+    }
+    .v2 .pill:hover { border-color: rgba(229,169,60,0.55); background: rgba(229,169,60,0.1); }
+    .v2 .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .v2 .eye {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94bc67;
+      margin-bottom: 8px;
+    }
+    .v2 h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: 48px;
+      line-height: 0.94;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .v2 h1 span { color: #e5a93c; font-style: italic; }
+    .v2 .sub { font-size: 13px; color: #9a988e; margin: 0; }
+    .v2 .art {
+      display: flex;
+      justify-content: center;
+    }
+    .v2 .art img {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, black 56%, transparent 96%);
+      mask-image: radial-gradient(circle at 50% 50%, black 56%, transparent 96%);
+    }
+    .v2 .lbl {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8c8a80;
+      margin-bottom: 8px;
+    }
+    .v2 .list { display: grid; gap: 8px; margin-bottom: 18px; }
+    .v2 .row {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: #151614;
+      border: 1px solid rgba(239,236,228,0.1);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.16s, background 0.16s, transform 0.14s;
+    }
+    .v2 .row:hover { border-color: rgba(229,169,60,0.48); background: #1c1e1a; transform: translateY(-1px); }
+    .v2 .badge {
+      width: 30px; height: 30px; border-radius: 8px;
+      display: grid; place-items: center;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px; color: #e5a93c;
+      background: rgba(229,169,60,0.09);
+      border: 1px solid rgba(229,169,60,0.22);
+    }
+    .v2 .pname { font-size: 15px; font-weight: 500; }
+    .v2 .pdesc { font-size: 12px; color: #9a988e; }
+    .v2 .ptag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #9a988e; }
+    .v2 .row:hover .ptag { color: #e5a93c; }
+    .v2 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .v2 .card {
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(239,236,228,0.1);
+    }
+    .v2 .card h2 {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #e5a93c;
+      margin: 0 0 6px;
+    }
+    .v2 .card p { margin: 0; font-size: 12px; color: #9a988e; line-height: 1.55; }
+    .v2 .card strong { color: #efece4; font-weight: 500; }
+
+    /* ============================================================
+       OPTION 3: SUNLIT STUDIO (Playful Tactile Bento)
+       ============================================================ */
+    .v3 {
+      background: #f8f2e7;
+      color: #221f1c;
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      padding: 20px;
+      line-height: 1.48;
+    }
+    .v3 .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 11px;
+    }
+    .v3 .tile {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid rgba(34,31,28,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .v3 .hero { grid-column: span 7; padding: 22px; }
+    .v3 .pill {
+      display: inline-block; width: fit-content;
+      background: #e3efe9; color: #2b5f4f;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .v3 h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600; font-size: 36px; line-height: 1.03; margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .v3 .sub { font-size: 13px; color: #5d574e; margin: 0; }
+    .v3 .diorama {
+      grid-column: span 5;
+      padding: 0; overflow: hidden; position: relative; background: #eee4d4; min-height: 186px;
+    }
+    .v3 .diorama img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .v3 .dtag {
+      position: absolute; left: 10px; bottom: 10px;
+      background: rgba(255,253,248,0.92);
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 600; color: #221f1c;
+    }
+    .v3 .proj {
+      grid-column: span 4;
+      text-decoration: none; color: inherit; min-height: 142px;
+      transition: transform 0.16s, box-shadow 0.16s;
+    }
+    .v3 .proj:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(34,31,28,0.08); }
+    .v3 .p1 { background: #fbe9e0; border-color: rgba(207,94,54,0.2); }
+    .v3 .p2 { background: #fcf2d2; border-color: rgba(232,179,57,0.34); }
+    .v3 .p3 { background: #e6eef6; border-color: rgba(45,95,138,0.2); }
+    .v3 .ptop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .v3 .picon {
+      width: 32px; height: 32px; border-radius: 10px; background: #fff;
+      display: grid; place-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .v3 .parr {
+      width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,0.85);
+      display: grid; place-items: center; font-size: 11px; font-weight: 700;
+    }
+    .v3 .ptitle { font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 600; margin-bottom: 3px; }
+    .v3 .pdesc { font-size: 11.5px; color: #5d574e; }
+    .v3 .about { grid-column: span 7; }
+    .v3 .about h2 { font-family: 'Fraunces', Georgia, serif; font-size: 18px; margin: 0 0 6px; }
+    .v3 .about p { font-size: 12px; color: #5d574e; margin: 0; }
+    .v3 .about p + p { margin-top: 6px; }
+    .v3 .connect {
+      grid-column: span 5;
+      background: #2b5f4f; color: #f7f4ec; text-decoration: none;
+      transition: transform 0.16s, filter 0.16s;
+    }
+    .v3 .connect:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .v3 .ckick { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+    .v3 .connect h2 { font-family: 'Fraunces', Georgia, serif; font-size: 21px; line-height: 1.12; margin: 5px 0 5px; }
+    .v3 .connect p { font-size: 11.5px; opacity: 0.88; margin: 0; }
+    .v3 .cbtn {
+      margin-top: 12px; display: inline-block; width: fit-content;
+      background: #f7f4ec; color: #2b5f4f; font-weight: 700; font-size: 11.5px;
+      padding: 7px 13px; border-radius: 999px;
+    }
+
+    /* ============================================================
+       OPTION 4: FIELD INDEX (Swiss Brutalist Directory)
+       ============================================================ */
+    .v4 {
+      background: #f4f5f0;
+      color: #111111;
+      font-family: 'Inter', -apple-system, sans-serif;
+      padding: 18px;
+    }
+    .v4 .frame { border: 1.5px solid #111111; background: #f4f5f0; }
+    .v4 .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .v4 .bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 16px; border-bottom: 1.5px solid #111111;
+      font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .v4 .stat { display: inline-flex; align-items: center; gap: 6px; color: #176940; font-weight: 500; }
+    .v4 .stat::before { content: ""; width: 6px; height: 6px; background: #176940; }
+    .v4 .hero {
+      display: grid; grid-template-columns: 1fr 168px; border-bottom: 1.5px solid #111111;
+    }
+    .v4 .hleft {
+      padding: 24px 20px; border-right: 1.5px solid #111111;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .v4 h1 {
+      font-size: 52px; font-weight: 700; letter-spacing: -0.045em; line-height: 0.9; margin: 0 0 12px;
+    }
+    .v4 .tag { font-size: 13px; color: #585852; margin: 0; line-height: 1.5; }
+    .v4 .hright {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px;
+    }
+    .v4 .hright img { width: 134px; height: 134px; object-fit: contain; display: block; }
+    .v4 .hright span { margin-top: 4px; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: #585852; }
+    .v4 .thead {
+      display: grid; grid-template-columns: 44px 150px 1fr 76px;
+      padding: 8px 16px; border-bottom: 1px solid #cfcfc8; background: #ecece6;
+      font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #585852;
+    }
+    .v4 .drow {
+      display: grid; grid-template-columns: 44px 150px 1fr 76px; align-items: center;
+      padding: 13px 16px; border-bottom: 1px solid #cfcfc8; text-decoration: none; color: #111111;
+      transition: background 0.12s, color 0.12s;
+    }
+    .v4 .drow:last-of-type { border-bottom: 1.5px solid #111111; }
+    .v4 .drow:hover { background: #111111; color: #f4f5f0; }
+    .v4 .drow:hover .cdesc, .v4 .drow:hover .cid { color: #c8c8c0; }
+    .v4 .drow:hover .cact { color: #6ee7a8; }
+    .v4 .cid { font-size: 11px; color: #585852; }
+    .v4 .cname { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+    .v4 .cdesc { font-size: 12px; color: #585852; padding-right: 10px; }
+    .v4 .cact { text-align: right; font-size: 10.5px; font-weight: 500; color: #176940; }
+    .v4 .split { display: grid; grid-template-columns: 1fr 1fr; }
+    .v4 .cell { padding: 16px 18px; }
+    .v4 .cell:first-child { border-right: 1.5px solid #111111; }
+    .v4 .cell h2 { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 6px; color: #176940; }
+    .v4 .cell p { font-size: 12px; color: #585852; margin: 0; line-height: 1.55; }
+
+    /* ============================================================
+       OPTION 5: BUSHLAND POSTER (Australian Woodblock Print)
+       ============================================================ */
+    .v5 {
+      background: #f4e7cf;
+      color: #1a1b18;
+      font-family: 'Space Grotesk', -apple-system, sans-serif;
+      padding: 18px;
+    }
+    .v5 .poster {
+      border: 2.5px solid #1a1b18;
+      background: #fbf3e4;
+      box-shadow: 6px 6px 0 #1a1b18;
+      overflow: hidden;
+    }
+    .v5 .hero {
+      background: #174945;
+      color: #fbf3e4;
+      border-bottom: 2.5px solid #1a1b18;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+    .v5 .htext {
+      padding: 24px 24px;
+      border-right: 2.5px solid #1a1b18;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .v5 .stamp {
+      display: inline-block; width: fit-content;
+      background: #e8b038; color: #1a1b18;
+      font-weight: 700; font-size: 10px; letter-spacing: 0.13em; text-transform: uppercase;
+      padding: 4px 9px; border: 2px solid #1a1b18; box-shadow: 2px 2px 0 #1a1b18;
+      margin-bottom: 12px;
+    }
+    .v5 h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 800; font-size: 46px; line-height: 0.94;
+      margin: 0 0 10px; color: #fbf3e4; text-shadow: 3px 3px 0 #1a1b18;
+    }
+    .v5 .sub { font-size: 13px; color: #e4decb; margin: 0; line-height: 1.45; }
+    .v5 .art { min-height: 215px; overflow: hidden; }
+    .v5 .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .v5 .pad { padding: 20px 22px 22px; }
+    .v5 .ribbon {
+      background: #c44c2b; color: #fbf3e4; border: 2px solid #1a1b18;
+      padding: 10px 14px; margin-bottom: 18px; font-size: 12.5px; font-weight: 500;
+    }
+    .v5 .ribbon strong { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 14px; }
+    .v5 .gtitle {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      margin-bottom: 10px; color: #174945;
+    }
+    .v5 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .v5 .card {
+      background: #f4e7cf; border: 2px solid #1a1b18; box-shadow: 4px 4px 0 #1a1b18;
+      padding: 14px 13px; text-decoration: none; color: #1a1b18;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 134px;
+      transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+    }
+    .v5 .card:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #1a1b18; background: #e8b038; }
+    .v5 .cnum { font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: #c44c2b; }
+    .v5 .card:hover .cnum { color: #1a1b18; }
+    .v5 .card h3 { font-family: 'Fraunces', Georgia, serif; font-size: 20px; font-weight: 800; margin: 5px 0 4px; line-height: 1.05; }
+    .v5 .card p { font-size: 11.5px; line-height: 1.4; color: #36352f; margin: 0; }
+    .v5 .cgo { margin-top: 10px; font-weight: 700; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .v5 .foot {
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 16px; align-items: center;
+      border-top: 2px solid #1a1b18; padding-top: 16px;
+    }
+    .v5 .foot h2 { font-family: 'Fraunces', Georgia, serif; font-size: 18px; margin: 0 0 4px; }
+    .v5 .foot p { font-size: 12px; color: #3d3c36; margin: 0; line-height: 1.5; }
+    .v5 .liwrap { display: flex; justify-content: flex-end; }
+    .v5 .libtn {
+      background: #174945; color: #fbf3e4; text-decoration: none;
+      font-weight: 700; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 11px 16px; border: 2px solid #1a1b18; box-shadow: 3px 3px 0 #1a1b18;
+      transition: transform 0.12s, background 0.12s;
+    }
+    .v5 .libtn:hover { transform: translate(-2px,-2px); background: #c44c2b; }
+
+    /* Responsive mobile fallback */
+    @media (max-width: 560px) {
+      .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .v1 .layout, .v2 .hero, .v2 .grid2, .v4 .hero, .v4 .split, .v5 .hero, .v5 .cards, .v5 .foot {
+        grid-template-columns: 1fr;
+      }
+      .v3 .hero, .v3 .diorama, .v3 .proj, .v3 .about, .v3 .connect { grid-column: span 12; }
+      .v4 .hleft, .v4 .cell:first-child { border-right: none; border-bottom: 1.5px solid #111; }
+      .v4 .thead { display: none; }
+      .v4 .drow { grid-template-columns: 34px 1fr auto; row-gap: 3px; }
+      .v4 .cdesc { grid-column: 2 / 4; }
+      .v5 .htext { border-right: none; border-bottom: 2.5px solid #1a1b18; }
+      .v5 .liwrap { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="root">
+    <div class="tabs" role="tablist" aria-label="Maybal Co. design options">
+      <button class="tab-btn" role="tab" aria-selected="true" data-idx="0">
+        <span class="tab-top"><span class="tab-num">01</span><span class="swatches"><i class="sw" style="background:#f3ede0"></i><i class="sw" style="background:#3b5240"></i><i class="sw" style="background:#9f6728"></i></span></span>
+        <span class="tab-name">Herbarium</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-idx="1">
+        <span class="tab-top"><span class="tab-num">02</span><span class="swatches"><i class="sw" style="background:#0e0e0e"></i><i class="sw" style="background:#e5a93c"></i><i class="sw" style="background:#94bc67"></i></span></span>
+        <span class="tab-name">Bushfire</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-idx="2">
+        <span class="tab-top"><span class="tab-num">03</span><span class="swatches"><i class="sw" style="background:#f8f2e7"></i><i class="sw" style="background:#cf5e36"></i><i class="sw" style="background:#2b5f4f"></i></span></span>
+        <span class="tab-name">Sunlit Bento</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-idx="3">
+        <span class="tab-top"><span class="tab-num">04</span><span class="swatches"><i class="sw" style="background:#f4f5f0"></i><i class="sw" style="background:#111111"></i><i class="sw" style="background:#176940"></i></span></span>
+        <span class="tab-name">Field Index</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-idx="4">
+        <span class="tab-top"><span class="tab-num">05</span><span class="swatches"><i class="sw" style="background:#174945"></i><i class="sw" style="background:#e8b038"></i><i class="sw" style="background:#c44c2b"></i></span></span>
+        <span class="tab-name">Bushland</span>
+      </button>
+    </div>
+
+    <div class="meta-bar">
+      <div id="caption"><strong>01 Herbarium Press</strong> — Archival botanical monograph, warm linen paper, fine serif editorial</div>
+      <div class="nav-arrows">
+        <button class="arrow-btn" id="prevBtn" aria-label="Previous design">←</button>
+        <button class="arrow-btn" id="nextBtn" aria-label="Next design">→</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="toast" id="toast"></div>
+
+      <!-- OPTION 1 -->
+      <section class="panel active v1" data-panel="0">
+        <div class="topbar">
+          <span>Maybal Co. — Portfolio Monograph</span>
+          <span>Darug · Xanthorrhoea</span>
+        </div>
+        <div class="layout">
+          <aside class="plate">
+            <div class="plate-meta"><span>Plate I</span><span>Native Flora</span></div>
+            <img src="./art/web/herbarium-xanthorrhoea.jpg" alt="Botanical illustration of Xanthorrhoea" />
+            <div class="plate-cap">
+              <div class="latin">Xanthorrhoea · “Maybal”</div>
+              <p>Named after my daughter’s middle name, and the Darug word for the grass tree — slow-growing, resilient, and rooted in place.</p>
+            </div>
+          </aside>
+          <div>
+            <div class="kicker">Independent Studio &amp; Personal Practice</div>
+            <h1>Maybal <em>Co.</em></h1>
+            <p class="lede">A small, independent home for the software, games, and quiet experiments I build.</p>
+            <p class="bio">I’m an independent builder crafting thoughtful digital products from first sketch to shipped tool. Maybal Co. gathers my personal projects under one roof.</p>
+            <div class="sec-head"><span>Selected Works</span><span>Three active projects</span></div>
+            <ul class="cat">
+              <li><a href="#foir" data-label="Foir"><span class="num">01</span><span><span class="title">Foir</span><span class="desc">Independent web product — clean utility built with focus and craft.</span></span><span class="arr">↗</span></a></li>
+              <li><a href="#gentle-games" data-label="Gentle Games"><span class="num">02</span><span><span class="title">Gentle Games</span><span class="desc">Unhurried, cozy games designed to feel warm, calm, and joyful.</span></span><span class="arr">↗</span></a></li>
+              <li><a href="#hafbot" data-label="Hafbot"><span class="num">03</span><span><span class="title">Hafbot</span><span class="desc">Playful automation and conversational bot experiment.</span></span><span class="arr">↗</span></a></li>
+            </ul>
+            <div class="foot">
+              <span>© Maybal Co. · Built independently</span>
+              <a class="li" href="#linkedin" data-label="LinkedIn">LinkedIn Profile ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPTION 2 -->
+      <section class="panel v2" data-panel="1">
+        <div class="nav">
+          <div class="brand"><span class="dot"></span><span>Maybal Co.</span></div>
+          <a class="pill" href="#linkedin" data-label="LinkedIn">LinkedIn ↗</a>
+        </div>
+        <div class="hero">
+          <div>
+            <div class="eye">Personal Studio · Darug “Maybal”</div>
+            <h1>Charred bark, <span>living crown.</span></h1>
+            <p class="sub">Maybal Co. is my independent business and portfolio — a workshop for durable software, gentle games, and curious tools built to outlast trends.</p>
+          </div>
+          <div class="art">
+            <img src="./art/web/bushfire-xanthorrhoea.jpg" alt="Fire-charred Xanthorrhoea grass tree illuminated in amber gold" />
+          </div>
+        </div>
+        <div class="lbl">Projects</div>
+        <div class="list">
+          <a class="row" href="#foir" data-label="Foir"><span class="badge">01</span><span><span class="pname">Foir</span><br><span class="pdesc">Focused software project crafted under Maybal Co.</span></span><span class="ptag">Visit ↗</span></a>
+          <a class="row" href="#gentle-games" data-label="Gentle Games"><span class="badge">02</span><span><span class="pname">Gentle Games</span><br><span class="pdesc">Small, calm, low-stress games made to brighten quiet moments.</span></span><span class="ptag">Visit ↗</span></a>
+          <a class="row" href="#hafbot" data-label="Hafbot"><span class="badge">03</span><span><span class="pname">Hafbot</span><br><span class="pdesc">Helpful bot &amp; playful automation project.</span></span><span class="ptag">Visit ↗</span></a>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <h2>The Name</h2>
+            <p><strong>Maybal</strong> is my daughter’s middle name and the Darug word for the <strong>Xanthorrhoea</strong> grass tree — thriving after bushfire with blackened bark and luminous new growth.</p>
+          </div>
+          <div class="card">
+            <h2>About Me</h2>
+            <p>Maker, engineer, and father building independent products on my own terms. Always happy to connect on <a href="#linkedin" data-label="LinkedIn" style="color:#e5a93c;text-decoration:none;border-bottom:1px solid rgba(229,169,60,0.45);">LinkedIn</a> to chat about software, games, or ideas.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPTION 3 -->
+      <section class="panel v3" data-panel="2">
+        <div class="bento">
+          <div class="tile hero">
+            <span class="pill">Independent Studio &amp; Portfolio</span>
+            <div>
+              <h1>Welcome to Maybal Co.</h1>
+              <p class="sub">My personal corner of the internet for crafting thoughtful software, gentle games, and playful little bots.</p>
+            </div>
+          </div>
+          <div class="tile diorama">
+            <img src="./art/web/sunlit-xanthorrhoea.jpg" alt="Clay and paper craft Xanthorrhoea diorama" />
+            <span class="dtag">Maybal · Xanthorrhoea</span>
+          </div>
+          <a class="tile proj p1" href="#foir" data-label="Foir">
+            <div class="ptop">
+              <span class="picon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cf5e36" stroke-width="2.2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg></span>
+              <span class="parr">↗</span>
+            </div>
+            <div><div class="ptitle">Foir</div><div class="pdesc">Clean, purposeful software built independently from scratch.</div></div>
+          </a>
+          <a class="tile proj p2" href="#gentle-games" data-label="Gentle Games">
+            <div class="ptop">
+              <span class="picon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b57f12" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></span>
+              <span class="parr">↗</span>
+            </div>
+            <div><div class="ptitle">Gentle Games</div><div class="pdesc">Warm, unhurried games crafted for calm play and small delights.</div></div>
+          </a>
+          <a class="tile proj p3" href="#hafbot" data-label="Hafbot">
+            <div class="ptop">
+              <span class="picon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2d5f8a" stroke-width="2.2"><rect x="4" y="7" width="16" height="12" rx="4"/><line x1="12" y1="3" x2="12" y2="7"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/></svg></span>
+              <span class="parr">↗</span>
+            </div>
+            <div><div class="ptitle">Hafbot</div><div class="pdesc">A friendly bot project exploring automation and playful tools.</div></div>
+          </a>
+          <div class="tile about">
+            <h2>A little about me &amp; the name</h2>
+            <p>I’m a builder who loves turning curiosities into real, usable things — whether that’s a focused web app, a cozy game, or an unexpectedly handy bot.</p>
+            <p>Maybal Co. is named after my daughter’s middle name and <em>maybal</em>, the Darug word for the native Australian <em>Xanthorrhoea</em> grass tree.</p>
+          </div>
+          <a class="tile connect" href="#linkedin" data-label="LinkedIn">
+            <div>
+              <div class="ckick">Say hello</div>
+              <h2>Let’s connect on LinkedIn</h2>
+              <p>Follow along, talk shop, or reach out about a project.</p>
+            </div>
+            <span class="cbtn">Open LinkedIn ↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- OPTION 4 -->
+      <section class="panel v4" data-panel="3">
+        <div class="frame">
+          <div class="bar mono">
+            <span>MAYBAL CO. // INDEX 01</span>
+            <span class="stat">INDEPENDENT PRACTICE</span>
+          </div>
+          <div class="hero">
+            <div class="hleft">
+              <h1>MAYBAL CO.</h1>
+              <p class="tag">Personal studio &amp; project directory. Independent software, gentle games, and small tools built with care.</p>
+            </div>
+            <div class="hright">
+              <img src="./art/web/field-index-xanthorrhoea.jpg" alt="Swiss geometric architectural print of a Xanthorrhoea grass tree" />
+              <span class="mono">Fig. 01 · Xanthorrhoea</span>
+            </div>
+          </div>
+          <div class="thead mono">
+            <span>No.</span><span>Title</span><span>Notes</span><span style="text-align:right">Link</span>
+          </div>
+          <a class="drow" href="#foir" data-label="Foir"><span class="cid mono">01</span><span class="cname">Foir</span><span class="cdesc">Independent web product built under Maybal Co.</span><span class="cact mono">OPEN ↗</span></a>
+          <a class="drow" href="#gentle-games" data-label="Gentle Games"><span class="cid mono">02</span><span class="cname">Gentle Games</span><span class="cdesc">Calm, low-stress games designed for unhurried play.</span><span class="cact mono">OPEN ↗</span></a>
+          <a class="drow" href="#hafbot" data-label="Hafbot"><span class="cid mono">03</span><span class="cname">Hafbot</span><span class="cdesc">Bot and playful automation tooling.</span><span class="cact mono">OPEN ↗</span></a>
+          <a class="drow" href="#linkedin" data-label="LinkedIn"><span class="cid mono">04</span><span class="cname">LinkedIn</span><span class="cdesc">Background, experience, and direct contact.</span><span class="cact mono">CONNECT ↗</span></a>
+          <div class="split">
+            <div class="cell">
+              <h2 class="mono">00 / Etymology</h2>
+              <p><strong>Maybal</strong> is my daughter’s middle name and the Darug word for the <em>Xanthorrhoea</em> grass tree — an enduring Australian native plant that grows slowly and thrives for centuries.</p>
+            </div>
+            <div class="cell">
+              <h2 class="mono">01 / About</h2>
+              <p>I design and engineer small, independent software projects. Everything listed above is conceived, built, and maintained by hand under Maybal Co.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OPTION 5 -->
+      <section class="panel v5" data-panel="4">
+        <div class="poster">
+          <div class="hero">
+            <div class="htext">
+              <span class="stamp">Personal Studio · Portfolio</span>
+              <h1>MAYBAL CO.</h1>
+              <p class="sub">Independent software, gentle games, and curious tools — made with Australian roots and family heart.</p>
+            </div>
+            <div class="art">
+              <img src="./art/web/bushland-poster-xanthorrhoea.jpg" alt="Mid-century Australian linocut woodblock print of a Xanthorrhoea grass tree" />
+            </div>
+          </div>
+          <div class="pad">
+            <div class="ribbon"><strong>Maybal</strong> — my daughter’s middle name, and the Darug word for the <em>Xanthorrhoea</em> grass tree.</div>
+            <div class="gtitle">Things I’ve Built</div>
+            <div class="cards">
+              <a class="card" href="#foir" data-label="Foir">
+                <div><div class="cnum">Project 01</div><h3>Foir</h3><p>Independent software crafted for clarity, speed, and real everyday use.</p></div>
+                <span class="cgo">Explore ↗</span>
+              </a>
+              <a class="card" href="#gentle-games" data-label="Gentle Games">
+                <div><div class="cnum">Project 02</div><h3>Gentle Games</h3><p>Cozy, low-pressure games built to feel warm, kind, and relaxing.</p></div>
+                <span class="cgo">Play ↗</span>
+              </a>
+              <a class="card" href="#hafbot" data-label="Hafbot">
+                <div><div class="cnum">Project 03</div><h3>Hafbot</h3><p>A clever little bot project mixing helpful automation with personality.</p></div>
+                <span class="cgo">Visit ↗</span>
+              </a>
+            </div>
+            <div class="foot">
+              <div>
+                <h2>About the Maker</h2>
+                <p>I’m an independent developer and designer tinkering at the intersection of useful software, playful games, and friendly bots. Maybal Co. is where those projects live.</p>
+              </div>
+              <div class="liwrap">
+                <a class="libtn" href="#linkedin" data-label="LinkedIn">LinkedIn ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const captions = [
+      '<strong>01 Herbarium Press</strong> — Archival botanical monograph, warm linen paper, fine serif editorial',
+      '<strong>02 Bushfire &amp; Gold</strong> — Obsidian dark studio minimalism, amber ember glow &amp; new-shoot sage',
+      '<strong>03 Sunlit Studio Bento</strong> — Tactile clay diorama, warm playful cards, cozy indie-maker feel',
+      '<strong>04 Field Index</strong> — Swiss brutalist directory, Bauhaus geometric print, crisp monochrome &amp; signal green',
+      '<strong>05 Bushland Poster</strong> — Mid-century Australian woodblock print, gum-leaf teal, ochre &amp; wattle gold'
+    ];
+    const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+    const panels = Array.from(document.querySelectorAll('.panel'));
+    const captionEl = document.getElementById('caption');
+    const toastEl = document.getElementById('toast');
+    let current = 0;
+    let toastTimer;
+
+    function select(idx) {
+      current = (idx + panels.length) % panels.length;
+      tabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === current)));
+      panels.forEach((p, i) => p.classList.toggle('active', i === current));
+      captionEl.innerHTML = captions[current];
+    }
+
+    tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
+    document.getElementById('prevBtn').addEventListener('click', () => select(current - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => select(current + 1));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') select(current + 1);
+      if (e.key === 'ArrowLeft') select(current - 1);
+    });
+
+    document.querySelectorAll('a[data-label]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        toastEl.textContent = 'Link placeholder → ' + a.dataset.label + ' (ready for your URL)';
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      });
+    });
+  </script>
+</body>
+</html>

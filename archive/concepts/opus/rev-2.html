@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maybal Co. — Rev 2 · Night Bush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --night: #102b29;
+    --night-2: #163633;
+    --cream: #f4e9d2;
+    --cream-dim: rgba(244, 233, 210, .62);
+    --gold: #e8b84a;
+    --ochre: #cf5a35;
+    --rule: rgba(244, 233, 210, .14);
+    --serif: 'DM Serif Display', 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(520px 420px at 78% 120px, rgba(232,184,74,.10), transparent 70%),
+      var(--night);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-size: 15px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a { color: inherit; text-decoration: none; }
+  .page { position: relative; max-width: 728px; margin: 0 auto; padding: 30px 32px 26px; }
+
+  /* Hero: type left, arched window right */
+  .hero { display: grid; grid-template-columns: 1fr 250px; gap: 28px; align-items: end; }
+  .eyebrow { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: 92px; line-height: .86; letter-spacing: -.02em; margin: 14px 0 18px; }
+  h1 em { color: var(--gold); }
+  .lede { font-size: 16px; color: var(--cream-dim); max-width: 30ch; }
+  .gloss { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--cream-dim); max-width: 36ch; }
+  .gloss b { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 16px; color: var(--cream); }
+
+  .arch {
+    position: relative; aspect-ratio: 5 / 7; border-radius: 999px 999px 6px 6px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(232,184,74,.35), 0 0 0 7px var(--night), 0 0 0 8px rgba(232,184,74,.22), 0 30px 60px -20px rgba(0,0,0,.6);
+  }
+  .arch img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; display: block; transform: scale(1.06); }
+
+  /* Works */
+  .works-head { display: flex; justify-content: space-between; align-items: baseline; margin: 40px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--rule); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--cream-dim); }
+
+  .feature { display: grid; grid-template-columns: 232px 1fr; gap: 22px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .num { font-family: var(--serif); font-style: italic; color: var(--ochre); font-size: 18px; }
+  .feature h2 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1; margin: 4px 0 8px; }
+  .meta { font-size: 13.5px; color: var(--cream-dim); }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 14px; font-size: 12.5px; font-weight: 700; }
+  .links a { color: var(--cream-dim); transition: color .2s; }
+  .links a:hover { color: var(--gold); }
+  .pill { background: var(--gold); color: var(--night) !important; padding: 7px 14px; border-radius: 999px; transition: background .2s, transform .2s; }
+  .pill:hover { background: var(--cream); transform: translateY(-1px); }
+
+  .screen { display: block; border-radius: 10px; overflow: hidden; background: #0b0e15; box-shadow: 0 0 0 1px rgba(244,233,210,.12), 0 24px 50px -24px rgba(0,0,0,.8); transition: transform .3s ease; }
+  .screen:hover { transform: translateY(-3px) rotate(-.4deg); }
+  .screen img { display: block; width: 100%; aspect-ratio: 1188 / 760; object-fit: cover; object-position: left top; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; }
+  .mini { display: flex; gap: 18px; align-items: center; padding: 22px 0; }
+  .mini + .mini { padding-left: 24px; border-left: 1px solid var(--rule); }
+  .pair .mini:first-child { padding-right: 24px; }
+  .mini h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.05; margin-top: 2px; }
+  .mini .links { margin-top: 8px; }
+  .mini .links a:first-child { color: var(--gold); }
+
+  /* "Sun" discs — echo the woodblock sun, unify pastel + paper assets */
+  .sun { flex: 0 0 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; position: relative; transition: transform .35s ease; }
+  .sun:hover { transform: rotate(-8deg) scale(1.04); }
+  .sun-gold { background: radial-gradient(circle at 38% 34%, #f5d27a, var(--gold) 70%); }
+  .sun-ochre { background: radial-gradient(circle at 38% 34%, #e98761, var(--ochre) 72%); }
+  .sun-gold .icons { display: grid; grid-template-columns: repeat(2, 36px); gap: 4px; }
+  .sun-gold img { width: 36px; height: 36px; display: block; }
+  .sun-ochre .plate { width: 62px; height: 62px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; }
+  .sun-ochre img { width: 50px; height: 50px; display: block; }
+
+  footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--cream-dim); }
+  footer nav { display: flex; gap: 10px; }
+  footer nav a { border: 1px solid var(--rule); padding: 7px 14px; border-radius: 999px; color: var(--cream); font-weight: 500; transition: border-color .2s, color .2s; }
+  footer nav a:hover { border-color: var(--gold); color: var(--gold); }
+
+  @media (max-width: 560px) {
+    .page { padding: 22px 18px; }
+    .hero { grid-template-columns: 1fr; gap: 22px; }
+    .arch { width: 70%; margin: 0 auto; order: -1; }
+    h1 { font-size: 64px; }
+    .feature { grid-template-columns: 1fr; gap: 16px; }
+    .feature .screen { order: -1; }
+    .pair { grid-template-columns: 1fr; }
+    .mini + .mini { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+    .pair .mini:first-child { padding-right: 0; }
+    footer { flex-direction: column-reverse; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Independent studio · Sydney</div>
+      <h1>Maybal<br/><em>Co.</em></h1>
+      <p class="lede">Software, community tools and gentle games.</p>
+      <p class="gloss"><b>maybal</b> — Darug for the grass tree, and my daughter’s middle name.</p>
+    </div>
+    <div class="arch"><img src="../../../public/assets/bushland-xanthorrhoea.jpg" alt="Linocut Xanthorrhoea grass tree against a gold sun" width="1152" height="864" /></div>
+  </header>
+
+  <div class="works-head"><span>Works</span><span>03</span></div>
+
+  <article class="feature">
+    <div>
+      <div class="num">i. — flagship</div>
+      <h2>HAF Bot</h2>
+      <p class="meta">Discord bot + dashboard for gaming communities.</p>
+      <div class="links">
+        <a class="pill" href="https://hafbot.xyz" target="_blank" rel="noopener noreferrer">hafbot.xyz ↗</a>
+        <a href="https://docs.hafbot.xyz" target="_blank" rel="noopener noreferrer" style="align-self:center">Docs</a>
+        <a href="https://github.com/rogersau/hafbot" target="_blank" rel="noopener noreferrer" style="align-self:center">GitHub</a>
+      </div>
+    </div>
+    <a class="screen" href="https://hafbot.xyz" target="_blank" rel="noopener noreferrer" aria-label="Open HAF Bot"><img src="../../../public/assets/projects/hafbot-overview.jpg" alt="HAF Bot guild dashboard" /></a>
+  </article>
+
+  <section class="pair">
+    <article class="mini">
+      <a class="sun sun-gold" href="https://gentlegames.org" target="_blank" rel="noopener noreferrer" aria-label="Open Gentle Games"><span class="icons">
+        <img src="../../../public/assets/projects/gentle-memory.png" alt="" /><img src="../../../public/assets/projects/gentle-drawing.png" alt="" />
+        <img src="../../../public/assets/projects/gentle-bubble.png" alt="" /><img src="../../../public/assets/projects/gentle-glitter.png" alt="" />
+      </span></a>
+      <div>
+        <div class="num">ii.</div>
+        <h2>Gentle Games</h2>
+        <div class="links">
+          <a href="https://gentlegames.org" target="_blank" rel="noopener noreferrer">Play ↗</a>
+          <a href="https://github.com/rogersau/gentle-games" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+    <article class="mini">
+      <a class="sun sun-ochre" href="https://github.com/rogersau/foir" target="_blank" rel="noopener noreferrer" aria-label="Open FOIR"><span class="plate"><img src="../../../public/assets/projects/foir-logo.png" alt="FOIR emblem" /></span></a>
+      <div>
+        <div class="num">iii.</div>
+        <h2>FOIR</h2>
+        <div class="links">
+          <a href="https://github.com/rogersau/foir" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <span>© 2026 Maybal Co. · Sydney</span>
+    <nav>
+      <a href="#linkedin">LinkedIn</a>
+      <a href="https://github.com/rogersau" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>

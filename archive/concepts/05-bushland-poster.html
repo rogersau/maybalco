@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maybal Co. — Bushland Poster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sand: #f4e7cf;
+      --sand-light: #fbf3e4;
+      --teal: #174945;
+      --ochre: #c44c2b;
+      --wattle: #e8b038;
+      --ink: #1a1b18;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--sand);
+      color: var(--ink);
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 28px 20px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .poster {
+      max-width: 920px;
+      margin: 0 auto;
+      border: 3px solid var(--ink);
+      background: var(--sand-light);
+      box-shadow: 8px 8px 0 var(--ink);
+      overflow: hidden;
+    }
+
+    .hero-art {
+      background: var(--teal);
+      color: var(--sand-light);
+      border-bottom: 3px solid var(--ink);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: stretch;
+    }
+
+    .hero-text {
+      padding: 36px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 3px solid var(--ink);
+    }
+
+    .stamp {
+      display: inline-block;
+      width: fit-content;
+      background: var(--wattle);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(44px, 6.4vw, 68px);
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      color: var(--sand-light);
+      text-shadow: 3px 3px 0 var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 15.5px;
+      color: #e4decb;
+      max-width: 390px;
+      line-height: 1.5;
+    }
+
+    .woodblock {
+      position: relative;
+      min-height: 280px;
+      overflow: hidden;
+    }
+
+    .woodblock img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .body-pad { padding: 28px 32px 34px; }
+
+    .ribbon {
+      background: var(--ochre);
+      color: var(--sand-light);
+      border: 2.5px solid var(--ink);
+      padding: 13px 18px;
+      margin-bottom: 26px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .ribbon strong {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+    }
+
+    .grid-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      color: var(--teal);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--sand);
+      border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 20px 18px;
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 170px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--ink);
+      background: var(--wattle);
+    }
+
+    .card-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ochre);
+    }
+
+    .card:hover .card-num { color: var(--ink); }
+
+    .card h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 25px;
+      font-weight: 800;
+      margin: 7px 0 5px;
+      line-height: 1.05;
+    }
+
+    .card p { font-size: 13.5px; line-height: 1.48; color: #36352f; }
+
+    .card-go {
+      margin-top: 14px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .footer-band {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      align-items: center;
+      border-top: 2.5px solid var(--ink);
+      padding-top: 22px;
+    }
+
+    .about-copy h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .about-copy p { font-size: 14px; color: #3d3c36; line-height: 1.56; }
+
+    .linkedin-stamp { display: flex; justify-content: flex-end; }
+
+    .linkedin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--teal);
+      color: var(--sand-light);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 14px 20px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .linkedin-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+      background: var(--ochre);
+    }
+
+    @media (max-width: 780px) {
+      .hero-art, .cards, .footer-band { grid-template-columns: 1fr; }
+      .hero-text { border-right: none; border-bottom: 3px solid var(--ink); padding: 26px 24px; }
+      .body-pad { padding: 22px; }
+      .linkedin-stamp { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <header class="hero-art">
+      <div class="hero-text">
+        <span class="stamp">Personal Studio · Portfolio</span>
+        <h1>MAYBAL CO.</h1>
+        <p class="subtitle">
+          Independent software, gentle games, and curious tools — made with Australian roots and family heart.
+        </p>
+      </div>
+      <div class="woodblock">
+        <img src="./art/web/bushland-poster-xanthorrhoea.jpg" alt="Mid-century Australian linocut woodblock print of a Xanthorrhoea grass tree" />
+      </div>
+    </header>
+
+    <div class="body-pad">
+      <div class="ribbon">
+        <span><strong>Maybal</strong> — my daughter’s middle name, and the Darug word for the <em>Xanthorrhoea</em> grass tree.</span>
+      </div>
+
+      <div class="grid-title">Things I’ve Built</div>
+      <section class="cards">
+        <a class="card" href="#foir">
+          <div>
+            <div class="card-num">Project 01</div>
+            <h3>Foir</h3>
+            <p>Independent software crafted for clarity, speed, and real everyday use.</p>
+          </div>
+          <span class="card-go">Explore ↗</span>
+        </a>
+        <a class="card" href="#gentle-games">
+          <div>
+            <div class="card-num">Project 02</div>
+            <h3>Gentle Games</h3>
+            <p>Cozy, low-pressure games built to feel warm, kind, and genuinely relaxing.</p>
+          </div>
+          <span class="card-go">Play ↗</span>
+        </a>
+        <a class="card" href="#hafbot">
+          <div>
+            <div class="card-num">Project 03</div>
+            <h3>Hafbot</h3>
+            <p>A clever little bot project mixing helpful automation with personality.</p>
+          </div>
+          <span class="card-go">Visit ↗</span>
+        </a>
+      </section>
+
+      <footer class="footer-band">
+        <div class="about-copy">
+          <h2>About the Maker</h2>
+          <p>
+            I’m an independent developer and designer tinkering at the intersection of useful software, playful games, and friendly bots. Maybal Co. is where those projects live.
+          </p>
+        </div>
+        <div class="linkedin-stamp">
+          <a class="linkedin-btn" href="#linkedin">LinkedIn ↗</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

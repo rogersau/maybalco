@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maybal Co. — Bushfire & Gold</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e0e0e;
+      --surface: #151614;
+      --surface-hover: #1d1f1b;
+      --border: rgba(239, 236, 228, 0.11);
+      --border-bright: rgba(229, 169, 60, 0.48);
+      --text: #efece4;
+      --muted: #98968c;
+      --amber: #e5a93c;
+      --shoot: #94bc67;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 28px 60px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 42px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 12px rgba(229, 169, 60, 0.75);
+    }
+
+    .nav-pill {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      color: var(--text);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--border-bright);
+      background: rgba(229, 169, 60, 0.09);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 44px;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--shoot);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(46px, 6.2vw, 72px);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    h1 span {
+      color: var(--amber);
+      font-style: italic;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 470px;
+    }
+
+    .art-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .art-stage img {
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, black 58%, transparent 98%);
+      mask-image: radial-gradient(circle at 50% 50%, black 58%, transparent 98%);
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .projects {
+      display: grid;
+      gap: 11px;
+      margin-bottom: 36px;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 40px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 20px 22px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .project-row:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-bright);
+      transform: translateY(-2px);
+    }
+
+    .p-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 12px;
+      color: var(--amber);
+      background: rgba(229, 169, 60, 0.09);
+      border: 1px solid rgba(229, 169, 60, 0.22);
+    }
+
+    .p-name { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
+    .p-desc { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+
+    .p-tag {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .project-row:hover .p-tag { color: var(--amber); }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .info-card {
+      padding: 22px 24px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid var(--border);
+    }
+
+    .info-card h2 {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 9px;
+    }
+
+    .info-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+    .info-card strong { color: var(--text); font-weight: 500; }
+
+    @media (max-width: 740px) {
+      .hero, .bottom-grid { grid-template-columns: 1fr; }
+      .art-stage { order: -1; }
+      .art-stage img { max-width: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Maybal Co.</span>
+      </div>
+      <a class="nav-pill" href="#linkedin">LinkedIn ↗</a>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Personal Studio · Darug “Maybal”</div>
+        <h1>Charred bark, <span>living crown.</span></h1>
+        <p class="hero-copy">
+          Maybal Co. is my independent business and portfolio — a workshop for durable software, gentle games, and curious tools built to outlast trends.
+        </p>
+      </div>
+      <div class="art-stage">
+        <img src="./art/web/bushfire-xanthorrhoea.jpg" alt="Fire-charred Xanthorrhoea grass tree illuminated by amber gold light" />
+      </div>
+    </section>
+
+    <div class="section-label">Projects</div>
+    <section class="projects">
+      <a class="project-row" href="#foir">
+        <div class="p-badge">01</div>
+        <div>
+          <div class="p-name">Foir</div>
+          <div class="p-desc">Focused software project crafted under Maybal Co.</div>
+        </div>
+        <span class="p-tag">Visit ↗</span>
+      </a>
+      <a class="project-row" href="#gentle-games">
+        <div class="p-badge">02</div>
+        <div>
+          <div class="p-name">Gentle Games</div>
+          <div class="p-desc">Small, calm, low-stress games made to brighten quiet moments.</div>
+        </div>
+        <span class="p-tag">Visit ↗</span>
+      </a>
+      <a class="project-row" href="#hafbot">
+        <div class="p-badge">03</div>
+        <div>
+          <div class="p-name">Hafbot</div>
+          <div class="p-desc">Helpful bot &amp; playful automation project.</div>
+        </div>
+        <span class="p-tag">Visit ↗</span>
+      </a>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="info-card">
+        <h2>The Name</h2>
+        <p>
+          <strong>Maybal</strong> is my daughter’s middle name and the Darug word for the <strong>Xanthorrhoea</strong> (grass tree) — a native Australian plant famous for thriving after bushfire with blackened bark and bright new growth.
+        </p>
+      </div>
+      <div class="info-card">
+        <h2>About Me</h2>
+        <p>
+          Maker, engineer, and father building independent products on my own terms. Always happy to connect on <a href="#linkedin" style="color: var(--amber); text-decoration: none; border-bottom: 1px solid rgba(229,169,60,0.4);">LinkedIn</a> to chat about software, games, or collaborations.
+        </p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

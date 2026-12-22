@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maybal Co. — Rev 3 · Carved Blocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f2e8d3;
+    --char: #23211d;
+    --teal: #24564f;
+    --gold: #e6b440;
+    --ochre: #c4532f;
+    --cream: #faf3e3;
+    --display: 'Anton', 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+    --sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color: var(--char); font-family: var(--sans); font-size: 15px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .sheet { max-width: 728px; margin: 0 auto; padding: 26px 26px 24px; }
+
+  /* Header: the linocut printed THROUGH the letters */
+  .top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+  .top span:last-child { color: var(--ochre); }
+  .word {
+    font-family: var(--display); font-weight: 400; text-transform: uppercase;
+    font-size: 200px; line-height: .84; letter-spacing: -.005em; text-align: center;
+    margin: 18px 0 8px;
+    color: var(--teal);
+    background: url("../../../public/assets/bushland-xanthorrhoea.jpg") 46% 58% / 104% auto no-repeat;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+    .word { -webkit-text-fill-color: var(--teal); background: none; }
+  }
+  .strap { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding-bottom: 20px; }
+  .strap .co { font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1; }
+  .strap .line { height: 2px; background: var(--char); border-radius: 2px; }
+  .strap p { font-size: 13px; text-align: right; max-width: 34ch; }
+  .strap p i { font-family: var(--serif); font-size: 16px; }
+
+  /* Bento of palette blocks — previews tinted into ONE print run */
+  .blocks { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; gap: 12px; }
+  .block { position: relative; overflow: hidden; border-radius: 14px; padding: 20px; transition: transform .25s ease; }
+  .block:hover { transform: translateY(-3px); }
+  .block::before { /* carved gouge texture */
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .09;
+    background: repeating-linear-gradient(-28deg, transparent 0 9px, currentColor 9px 10px);
+  }
+  .tag { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
+  .block h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: .95; }
+  .links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; font-weight: 700; }
+  .links a { border-bottom: 1.5px solid currentColor; padding-bottom: 1px; opacity: .85; transition: opacity .2s; }
+  .links a:hover { opacity: 1; }
+
+  .haf { grid-column: span 2; grid-row: span 2; background: var(--char); color: var(--cream); display: flex; flex-direction: column; min-height: 420px; padding: 24px 24px 0; }
+  .haf .tag { color: var(--gold); opacity: 1; }
+  .haf h2 { font-size: 66px; margin: 6px 0 6px; }
+  .haf .one { font-family: var(--serif); font-size: 19px; opacity: .8; }
+  .haf .links { margin-top: 14px; }
+  .haf .links a.main { background: var(--gold); color: var(--char); border: 0; padding: 6px 12px; border-radius: 999px; opacity: 1; }
+  .haf .shot { position: relative; z-index: 1; display: block; margin: auto -24px 0 34px; padding-top: 22px; }
+  .haf .shot img { display: block; width: 100%; border-radius: 10px 0 0 0; box-shadow: 0 0 0 1px rgba(250,243,227,.14), -16px -10px 40px -10px rgba(0,0,0,.6); aspect-ratio: 1188 / 640; object-fit: cover; object-position: left top; }
+
+  .gentle { background: var(--gold); color: var(--char); display: flex; flex-direction: column; justify-content: space-between; min-height: 204px; }
+  .gentle .icons { position: relative; z-index: 1; display: flex; margin: 10px 0 10px -4px; }
+  .gentle .icons img { width: 46px; height: 46px; margin-right: -8px; border-radius: 14px; background: var(--cream); padding: 4px; box-shadow: 0 2px 0 rgba(35,33,29,.25); transition: transform .25s ease; }
+  .gentle .icons img:nth-child(2) { transform: rotate(6deg) translateY(4px); }
+  .gentle .icons img:nth-child(3) { transform: rotate(-5deg); }
+  .gentle .icons img:nth-child(4) { transform: rotate(8deg) translateY(3px); }
+  .gentle:hover .icons img { transform: none; }
+  .gentle h2, .foir h2 { font-size: 30px; }
+
+  .foir { background: var(--ochre); color: var(--cream); display: flex; flex-direction: column; justify-content: space-between; min-height: 204px; }
+  .foir .emblem { position: absolute; right: -14px; top: 18px; width: 108px; height: 108px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; transition: transform .35s ease; }
+  .foir:hover .emblem { transform: rotate(-10deg); }
+  .foir .emblem img { width: 78px; height: 78px; }
+
+  .connect { grid-column: 1 / -1; background: var(--teal); color: var(--cream); display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; }
+  .connect .say { font-family: var(--serif); font-style: italic; font-size: 24px; position: relative; z-index: 1; }
+  .connect .links a { border: 1.5px solid rgba(250,243,227,.5); border-radius: 999px; padding: 7px 16px; opacity: 1; }
+  .connect .links a:hover { background: var(--cream); color: var(--teal); }
+
+  footer { display: flex; justify-content: space-between; margin-top: 14px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+
+  @media (max-width: 560px) {
+    .sheet { padding: 18px 14px; }
+    .word { font-size: 31vw; }
+    .strap { grid-template-columns: auto 1fr; }
+    .strap p { grid-column: 1 / -1; text-align: left; }
+    .blocks { grid-template-columns: 1fr; }
+    .haf, .connect { grid-column: auto; grid-row: auto; }
+    .haf { min-height: 0; }
+    .haf h2 { font-size: 52px; }
+    .connect { flex-direction: column; align-items: flex-start; }
+    footer { flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <div class="top"><span>Independent studio</span><span>Sydney, NSW</span></div>
+  <h1 class="word" aria-label="Maybal Co.">Maybal</h1>
+  <div class="strap">
+    <span class="co">Co.</span>
+    <span class="line" aria-hidden="true"></span>
+    <p><i>maybal</i> — Darug for the grass tree, and my daughter’s middle name.</p>
+  </div>
+
+  <section class="blocks">
+    <article class="block haf">
+      <span class="tag">01 — Flagship</span>
+      <h2>HAF Bot</h2>
+      <p class="one">Discord bot &amp; dashboard for gaming communities.</p>
+      <div class="links">
+        <a class="main" href="https://hafbot.xyz" target="_blank" rel="noopener noreferrer">hafbot.xyz ↗</a>
+        <a href="https://docs.hafbot.xyz" target="_blank" rel="noopener noreferrer" style="align-self:center">Docs</a>
+        <a href="https://github.com/rogersau/hafbot" target="_blank" rel="noopener noreferrer" style="align-self:center">GitHub</a>
+      </div>
+      <a class="shot" href="https://hafbot.xyz" target="_blank" rel="noopener noreferrer" aria-label="Open HAF Bot"><img src="../../../public/assets/projects/hafbot-overview.jpg" alt="HAF Bot guild dashboard" /></a>
+    </article>
+
+    <article class="block gentle">
+      <span class="tag">02</span>
+      <a class="icons" href="https://gentlegames.org" target="_blank" rel="noopener noreferrer" aria-label="Open Gentle Games">
+        <img src="../../../public/assets/projects/gentle-memory.png" alt="" /><img src="../../../public/assets/projects/gentle-drawing.png" alt="" />
+        <img src="../../../public/assets/projects/gentle-bubble.png" alt="" /><img src="../../../public/assets/projects/gentle-glitter.png" alt="" />
+      </a>
+      <div>
+        <h2>Gentle Games</h2>
+        <div class="links" style="margin-top:6px">
+          <a href="https://gentlegames.org" target="_blank" rel="noopener noreferrer">Play ↗</a>
+          <a href="https://github.com/rogersau/gentle-games" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="block foir">
+      <span class="tag">03</span>
+      <a class="emblem" href="https://github.com/rogersau/foir" target="_blank" rel="noopener noreferrer" aria-label="Open FOIR"><img src="../../../public/assets/projects/foir-logo.png" alt="FOIR emblem" /></a>
+      <div>
+        <h2>FOIR</h2>
+        <div class="links" style="margin-top:6px">
+          <a href="https://github.com/rogersau/foir" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="block connect">
+      <span class="say">Say g’day.</span>
+      <div class="links">
+        <a href="#linkedin">LinkedIn</a>
+        <a href="https://github.com/rogersau" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Maybal Co.</span><span>Made by James</span></footer>
+</main>
+</body>
+</html>
