@@ -34,7 +34,7 @@ test('public/index.html has valid core markup, metadata, and existing local asse
     `Meta description should be crisp (80-180 chars), got ${description.length}`,
   );
   assert.match(description, /Dominos/, 'Meta description should mention Dominos');
-  assert.match(description, /Image Provenance/, 'Meta description should mention Image Provenance');
+  assert.match(description, /Slop Check/, 'Meta description should mention Slop Check');
 
   for (const prop of [
     'og:site_name',
@@ -108,7 +108,7 @@ test('public/index.html includes all portfolio project URLs', async () => {
     'https://github.com/rogersau/littlelight',
     'https://dominos.maybalco.com',
     'https://github.com/rogersau/dominos',
-    'https://provenance.maybalco.com',
+    'https://slop.maybalco.com',
     'https://github.com/rogersau/image-provenance',
     'https://www.linkedin.com/in/jamesrogersau',
     'https://github.com/rogersau',
@@ -182,10 +182,10 @@ test('sync-releases resolution logic handles releases, manifest versions, and un
   const untaggedLive = resolveProjectBadge(
     {
       id: 'image-provenance',
-      name: 'Image Provenance',
+      name: 'Slop Check',
       owner: 'rogersau',
       repo: 'image-provenance',
-      liveUrl: 'https://provenance.maybalco.com',
+      liveUrl: 'https://slop.maybalco.com',
       fallbackLabel: 'Live',
     },
     {
@@ -197,7 +197,7 @@ test('sync-releases resolution logic handles releases, manifest versions, and un
   );
   assert.equal(untaggedLive.kind, 'live');
   assert.equal(untaggedLive.label, 'Live');
-  assert.equal(untaggedLive.href, 'https://provenance.maybalco.com');
+  assert.equal(untaggedLive.href, 'https://slop.maybalco.com');
   assert.match(untaggedLive.title, /ab5e0d6/);
 });
 

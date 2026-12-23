@@ -61,10 +61,10 @@ export const PORTFOLIO_REPOS = [
   },
   {
     id: 'image-provenance',
-    name: 'Image Provenance',
+    name: 'Slop Check',
     owner: 'rogersau',
     repo: 'image-provenance',
-    liveUrl: 'https://provenance.maybalco.com',
+    liveUrl: 'https://slop.maybalco.com',
     fallbackLabel: 'Live',
   },
 ];

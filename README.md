@@ -15,7 +15,7 @@ Portfolio hub for James’s side projects & tinkering in Sydney, live at **[mayb
 - **Sleep Sounds** — [sleep.maybalco.com](https://sleep.maybalco.com) · [rogersau/sleep-sounds](https://github.com/rogersau/sleep-sounds)
 - **Little Light** — [light.maybalco.com](https://light.maybalco.com) · [rogersau/littlelight](https://github.com/rogersau/littlelight)
 - **Dominos** — [dominos.maybalco.com](https://dominos.maybalco.com) · [rogersau/dominos](https://github.com/rogersau/dominos)
-- **Image Provenance** — [provenance.maybalco.com](https://provenance.maybalco.com) · [rogersau/image-provenance](https://github.com/rogersau/image-provenance)
+- **Slop Check** — [slop.maybalco.com](https://slop.maybalco.com) · [rogersau/image-provenance](https://github.com/rogersau/image-provenance)
 
 ## Development & Release Sync
 
@@ -41,7 +41,7 @@ npm run deploy
 
 1. Uses the latest published GitHub Release tag when present and up to date (e.g. `v1.1.15`, `v1.5.0`, `v1.1.0`).
 2. Falls back gracefully to a repo’s default-branch `package.json` version when ahead of the last tag or before the first formal release tag (e.g. `v1.2.0`, `v1.1.0`).
-3. Falls back gracefully to a `Live` status pill with latest commit metadata for live web apps without formal release tags yet (e.g. Dominos, Image Provenance).
+3. Falls back gracefully to a `Live` status pill with latest commit metadata for live web apps without formal release tags yet (e.g. Dominos, Slop Check).
 4. Preserves the committed `data/releases.json` snapshot if GitHub is unreachable or rate-limited.
 
 ## Automated Deploys (GitHub Actions)
