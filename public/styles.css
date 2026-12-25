@@ -12,6 +12,7 @@
   --plum: #6d2633;
   --cedar: #7f4425;
   --olive: #4a5738;
+  --dusk: #3c344c;
   --gold: #e6b440;
   --ochre: #c4532f;
   --cream: #faf3e3;
@@ -135,7 +136,7 @@ a:focus-visible {
   font-size: 17px;
 }
 
-/* 6-column Bento: Row 1 = 6 (HAF), Row 2 = 2+2+2, Row 3 = 3+3, Row 4 = 3+3, Row 5 = 6 */
+/* 6-column Bento: Row 1 = 6 (HAF), Row 2 = 2+2+2, Row 3 = 3+3, Row 4 = 3+3, Row 5 = 6 (Possum), Row 6 = 6 */
 .blocks {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -645,6 +646,72 @@ a:focus-visible {
   transform: translateY(-2px);
 }
 
+/* 09 Possum Print */
+.possum {
+  grid-column: 1 / -1;
+  background: var(--dusk);
+  color: var(--cream);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  align-items: center;
+}
+
+.possum-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.possum h2 {
+  font-size: clamp(36px, 4.8vw, 44px);
+}
+
+.possum-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.possum-badge {
+  width: 92px;
+  height: 92px;
+  border-radius: 22px;
+  background: var(--cream);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(230, 180, 64, 0.45);
+  transition: transform 0.25s ease;
+}
+
+.possum-icon {
+  width: 76px;
+  height: 76px;
+  display: block;
+}
+
+.possum:hover .possum-badge {
+  transform: scale(1.05) rotate(-4deg);
+}
+
+.possum-strip {
+  width: 212px;
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.34));
+  transition: transform 0.25s ease;
+}
+
+.possum:hover .possum-strip {
+  transform: translateY(-2px) rotate(1.5deg);
+}
+
 /* Connect Strip */
 .connect {
   grid-column: 1 / -1;
@@ -764,6 +831,32 @@ footer {
     min-height: 72px;
   }
 
+  .possum {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .possum-stage {
+    justify-content: flex-start;
+  }
+
+  .possum-badge {
+    width: 78px;
+    height: 78px;
+    border-radius: 18px;
+  }
+
+  .possum-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .possum-strip {
+    flex: 1;
+    min-width: 0;
+    max-width: 212px;
+  }
+
   .connect {
     flex-direction: column;
     align-items: flex-start;
@@ -789,7 +882,8 @@ footer {
   .haf,
   .sleep,
   .dominos,
-  .provenance {
+  .provenance,
+  .possum {
     box-shadow: inset 0 0 0 1px rgba(250, 243, 227, 0.1);
   }
 }
@@ -804,6 +898,8 @@ footer {
   .dominos-shot img,
   .provenance-icon,
   .provenance-ledger,
+  .possum-badge,
+  .possum-strip,
   .version-pill,
   .links a {
     transition: none;

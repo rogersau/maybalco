@@ -35,6 +35,7 @@ test('public/index.html has valid core markup, metadata, and existing local asse
   );
   assert.match(description, /Dominos/, 'Meta description should mention Dominos');
   assert.match(description, /Slop Check/, 'Meta description should mention Slop Check');
+  assert.match(description, /Possum Print/, 'Meta description should mention Possum Print');
 
   for (const prop of [
     'og:site_name',
@@ -110,6 +111,9 @@ test('public/index.html includes all portfolio project URLs', async () => {
     'https://github.com/rogersau/dominos',
     'https://slop.maybalco.com',
     'https://github.com/rogersau/image-provenance',
+    'https://sticker.maybalco.com',
+    'https://github.com/rogersau/possum-print',
+    'https://github.com/rogersau/possum-print/releases/latest',
     'https://www.linkedin.com/in/jamesrogersau',
     'https://github.com/rogersau',
   ];
@@ -119,7 +123,7 @@ test('public/index.html includes all portfolio project URLs', async () => {
   }
 });
 
-test('release badges for all 7 shipped projects are present and synced with data/releases.json', async () => {
+test('release badges for all 8 shipped projects are present and synced with data/releases.json', async () => {
   const html = await readFile(INDEX_FILE, 'utf8');
   const snapshot = JSON.parse(await readFile(DATA_FILE, 'utf8'));
 

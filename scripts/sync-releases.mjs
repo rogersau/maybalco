@@ -67,6 +67,14 @@ export const PORTFOLIO_REPOS = [
     liveUrl: 'https://slop.maybalco.com',
     fallbackLabel: 'Live',
   },
+  {
+    id: 'possum-print',
+    name: 'Possum Print',
+    owner: 'rogersau',
+    repo: 'possum-print',
+    liveUrl: 'https://sticker.maybalco.com',
+    fallbackLabel: 'Live',
+  },
 ];
 
 /**

@@ -16,6 +16,7 @@ Portfolio hub for James’s side projects & tinkering in Sydney, live at **[mayb
 - **Little Light** — [light.maybalco.com](https://light.maybalco.com) · [rogersau/littlelight](https://github.com/rogersau/littlelight)
 - **Dominos** — [dominos.maybalco.com](https://dominos.maybalco.com) · [rogersau/dominos](https://github.com/rogersau/dominos)
 - **Slop Check** — [slop.maybalco.com](https://slop.maybalco.com) · [rogersau/image-provenance](https://github.com/rogersau/image-provenance)
+- **Possum Print** — [sticker.maybalco.com](https://sticker.maybalco.com) · [rogersau/possum-print](https://github.com/rogersau/possum-print)
 
 ## Development & Release Sync
 

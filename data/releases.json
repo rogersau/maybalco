@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T01:03:23.387Z",
+  "generatedAt": "2026-12-25T11:44:21.047Z",
   "projects": {
     "hafbot": {
       "id": "hafbot",
@@ -74,9 +74,20 @@
       "kind": "live",
       "label": "Live",
       "href": "https://slop.maybalco.com",
-      "title": "Slop Check — live web app · latest master commit ed52c4d (2026-12-23)",
-      "publishedAt": "2026-12-23T01:02:25Z",
+      "title": "Slop Check — live web app · latest master commit e1263bf (2026-12-24)",
+      "publishedAt": "2026-12-24T09:47:52Z",
       "source": "live-fallback"
+    },
+    "possum-print": {
+      "id": "possum-print",
+      "name": "Possum Print",
+      "repo": "rogersau/possum-print",
+      "kind": "release",
+      "label": "v1.1",
+      "href": "https://github.com/rogersau/possum-print/releases/tag/v1.1",
+      "title": "Possum Print v1.1 — GitHub release (2026-12-25)",
+      "publishedAt": "2026-12-25T11:02:41Z",
+      "source": "github-release"
     }
   }
 }
