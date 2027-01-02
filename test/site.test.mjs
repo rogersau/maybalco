@@ -110,7 +110,7 @@ test('public/index.html includes all portfolio project URLs', async () => {
     'https://dominos.maybalco.com',
     'https://github.com/rogersau/dominos',
     'https://slop.maybalco.com',
-    'https://github.com/rogersau/image-provenance',
+    'https://github.com/rogersau/slop-check',
     'https://sticker.maybalco.com',
     'https://github.com/rogersau/possum-print',
     'https://github.com/rogersau/possum-print/releases/latest',
@@ -185,10 +185,10 @@ test('sync-releases resolution logic handles releases, manifest versions, and un
 
   const untaggedLive = resolveProjectBadge(
     {
-      id: 'image-provenance',
+      id: 'slop-check',
       name: 'Slop Check',
       owner: 'rogersau',
-      repo: 'image-provenance',
+      repo: 'slop-check',
       liveUrl: 'https://slop.maybalco.com',
       fallbackLabel: 'Live',
     },

@@ -67,10 +67,10 @@
       "publishedAt": "2026-12-22T05:50:55Z",
       "source": "live-fallback"
     },
-    "image-provenance": {
-      "id": "image-provenance",
+    "slop-check": {
+      "id": "slop-check",
       "name": "Slop Check",
-      "repo": "rogersau/image-provenance",
+      "repo": "rogersau/slop-check",
       "kind": "live",
       "label": "Live",
       "href": "https://slop.maybalco.com",

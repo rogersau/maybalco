@@ -15,7 +15,7 @@ Portfolio hub for James’s side projects & tinkering in Sydney, live at **[mayb
 - **Sleep Sounds** — [sleep.maybalco.com](https://sleep.maybalco.com) · [rogersau/sleep-sounds](https://github.com/rogersau/sleep-sounds)
 - **Little Light** — [light.maybalco.com](https://light.maybalco.com) · [rogersau/littlelight](https://github.com/rogersau/littlelight)
 - **Dominos** — [dominos.maybalco.com](https://dominos.maybalco.com) · [rogersau/dominos](https://github.com/rogersau/dominos)
-- **Slop Check** — [slop.maybalco.com](https://slop.maybalco.com) · [rogersau/image-provenance](https://github.com/rogersau/image-provenance)
+- **Slop Check** — [slop.maybalco.com](https://slop.maybalco.com) · [rogersau/slop-check](https://github.com/rogersau/slop-check)
 - **Possum Print** — [sticker.maybalco.com](https://sticker.maybalco.com) · [rogersau/possum-print](https://github.com/rogersau/possum-print)
 
 ## Development & Release Sync

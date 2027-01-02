@@ -60,10 +60,10 @@ export const PORTFOLIO_REPOS = [
     fallbackLabel: 'Live',
   },
   {
-    id: 'image-provenance',
+    id: 'slop-check',
     name: 'Slop Check',
     owner: 'rogersau',
-    repo: 'image-provenance',
+    repo: 'slop-check',
     liveUrl: 'https://slop.maybalco.com',
     fallbackLabel: 'Live',
   },
